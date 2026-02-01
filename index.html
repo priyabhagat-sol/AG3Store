@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG3Store - Premium Agriculture Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AG3Store</div>
+            <div class="nav-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showPage('home'); return false;" class="nav-link active">Home</a></li>
+                <li><a href="#" onclick="showPage('products'); return false;" class="nav-link">Products</a></li>
+                <li><a href="#" onclick="showPage('about'); return false;" class="nav-link">About</a></li>
+                <li><a href="#" onclick="showPage('seller'); return false;" class="nav-link">Become Seller</a></li>
+                <li><a href="#" onclick="showPage('contact'); return false;" class="nav-link">Contact</a></li>
+                <li><a href="#" onclick="openAuth('login')" class="nav-link auth-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Video Section -->
+        <div class="hero-section">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="https://media.istockphoto.com/id/1466713106/video/drone-point-of-view-sunrise-over-idyllic-green-corn-crop-on-farm.mp4?s=mp4-640x640-is&k=20&c=wJ7zPeNiAsPIXRqCxV55FTnZHwEtepmBUAnr_2kYOjs=" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="fade-in">Premium Agriculture Products</h1>
+                <p class="fade-in delay-1">Cultivating Excellence, Growing Tomorrow</p>
+                <div class="hero-buttons fade-in delay-2">
+                    <button class="cta-button" onclick="showPage('products'); return false;">Shop Now</button>
+                    <button class="cta-button secondary" onclick="showPage('seller'); return false;">Become Seller</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2>Why Choose AG3Store?</h2>
+                <div class="features-grid">
+                    <div class="feature-card slide-up">
+                        <div class="feature-icon">🌱</div>
+                        <h3>Premium Quality</h3>
+                        <p>Sourced from trusted agricultural producers</p>
+                    </div>
+                    <div class="feature-card slide-up delay-1">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Express shipping within 24-48 hours</p>
+                    </div>
+                    <div class="feature-card slide-up delay-2">
+                        <div class="feature-icon">✅</div>
+                        <h3>Quality Guarantee</h3>
+                        <p>100% authentic with money-back guarantee</p>
+                    </div>
+                    <div class="feature-card slide-up delay-3">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Secure Checkout</h3>
+                        <p>Safe and encrypted payment processing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                        <p>"AG3Store transformed our farm. Excellent products and service!"</p>
+                        <h4>Rajesh Kumar</h4>
+                        <p class="location">Punjab, India</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                        <p>"Best quality seeds and fertilizers. Highly recommended!"</p>
+                        <h4>Priya Singh</h4>
+                        <p class="location">Karnataka, India</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                        <p>"Fast delivery and exceptional support. Best platform!"</p>
+                        <h4>Arun Patel</h4>
+                        <p class="location">Maharashtra, India</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Transform Your Farm?</h2>
+                <p>Join thousands of farmers trusted AG3Store</p>
+                <button class="cta-button large" onclick="showPage('products'); return false;">Start Shopping Now</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- Products Page -->
+    <section id="products" class="page">
+        <div class="products-header">
+            <h1>Our Products</h1>
+            <p>Premium agriculture products for your success</p>
+        </div>
+        
+        <div class="container">
+            <div class="products-wrapper">
+                <aside class="filters-sidebar">
+                    <h3>Filter by Category</h3>
+                    <button class="filter-btn active" onclick="filterProducts(''); return false;">All Products</button>
+                    <button class="filter-btn" onclick="filterProducts('Seeds'); return false;">🌾 Seeds</button>
+                    <button class="filter-btn" onclick="filterProducts('Fertilizers'); return false;">🧪 Fertilizers</button>
+                    <button class="filter-btn" onclick="filterProducts('Tools'); return false;">🔧 Tools</button>
+                    <button class="filter-btn" onclick="filterProducts('Pesticides'); return false;">🐛 Pesticides</button>
+                    
+                    <h3 style="margin-top: 2rem;">Price Range</h3>
+                    <input type="range" min="0" max="10000" step="100" class="price-slider" id="priceSlider">
+                    <p>₹<span id="priceValue">10000</span></p>
+                </aside>
+
+                <main class="products-grid-main">
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products populated by JS -->
+                    </div>
+                </main>
+
+                <aside class="cart-sidebar">
+                    <h3>Shopping Cart</h3>
+                    <div class="cart-items" id="cartItems">
+                        <p class="empty-message">Your cart is empty</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (5%):</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="about-hero">
+            <div class="container">
+                <h1>About AG3Store</h1>
+                <p>Leading the agricultural revolution with premium products</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="about-content">
+                <div class="about-section">
+                    <h2>Our Mission</h2>
+                    <p>To empower Indian farmers with premium-quality agricultural products and support, enabling them to achieve sustainable growth and prosperity.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Our Vision</h2>
+                    <p>To become India's most trusted online platform for agricultural excellence, connecting farmers with the best products and knowledge.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Why We Started</h2>
+                    <p>Founded in 2020, AG3Store bridges the gap between farmers and quality products. We noticed farmers struggled to find authentic products at fair prices. Our mission is to change that.</p>
+                </div>
+
+                <div class="team-section">
+                    <h2>Our Team</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">👨‍💼</div>
+                            <h4>Vikram Singh</h4>
+                            <p>Founder & CEO</p>
+                            <p class="bio">15+ years in agriculture</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">👩‍💼</div>
+                            <h4>Ananya Sharma</h4>
+                            <p>COO</p>
+                            <p class="bio">10+ years in supply chain</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">👨‍💼</div>
+                            <h4>Rahul Verma</h4>
+                            <p>Product Manager</p>
+                            <p class="bio">8+ years in development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seller Dashboard -->
+    <section id="seller" class="page">
+        <div class="dashboard-header">
+            <h1>Seller Dashboard</h1>
+            <p>Add and manage your agricultural products</p>
+        </div>
+
+        <div class="container">
+            <div class="dashboard-wrapper">
+                <!-- Added stats grid to show seller metrics -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>Total Products</h4>
+                        <p class="stat-value" id="totalProductsCount">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Inventory Value</h4>
+                        <p class="stat-value" id="inventoryValueCount">₹0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Total Stock Items</h4>
+                        <p class="stat-value" id="totalStockCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Added product form with validation -->
+                <div class="add-product-section">
+                    <h2>Add New Product</h2>
+                    <form class="product-form" onsubmit="addProduct(event); return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Product Name *</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">Category *</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Seeds">🌾 Seeds</option>
+                                    <option value="Fertilizers">🧪 Fertilizers</option>
+                                    <option value="Tools">🔧 Tools & Equipment</option>
+                                    <option value="Pesticides">🐛 Pesticides</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Price (₹) *</label>
+                                <input type="number" id="productPrice" required min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="productStock">Stock Quantity *</label>
+                                <input type="number" id="productStock" required min="1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea id="productDescription" rows="3" placeholder="Describe your product..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Add Product</button>
+                    </form>
+                </div>
+
+                <!-- Added products list table for sellers -->
+                <div class="products-list-section">
+                    <h2>Your Products</h2>
+                    <div class="products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sellerProductsList">
+                                <tr><td colspan="5" style="text-align: center; color: #999;">No products added yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="contact-header">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you</p>
+        </div>
+
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-form-section">
+                    <form class="contact-form" onsubmit="handleContactSubmit(event); return false;">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-section">
+                    <div class="contact-info-card">
+                        <h3>📍 Location</h3>
+                        <p>AG3Store Headquarters<br>Delhi, India</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>📞 Phone</h3>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>📧 Email</h3>
+                        <p>support@ag3store.com</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>🕐 Business Hours</h3>
+                        <p>Mon-Fri: 9AM - 6PM<br>Sat: 10AM - 4PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close" onclick="closeAuth()">&times;</span>
+            
+            <!-- Login form with email/password -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event); return false;">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+                <div class="auth-toggle">
+                    Don't have account? <a href="#" onclick="toggleAuthForm(); return false;">Sign Up</a>
+                </div>
+            </form>
+
+            <!-- Register form with validation -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event); return false;">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign Up</button>
+                <div class="auth-toggle">
+                    Already have account? <a href="#" onclick="toggleAuthForm(); return false;">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">Seeds</a></li>
+                        <li><a href="#">Fertilizers</a></li>
+                        <li><a href="#">Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AG3Store. All rights reserved. | Empowering Indian Farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
